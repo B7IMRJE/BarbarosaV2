@@ -9,6 +9,7 @@ import { Alert, Animated, AppState, Easing, Modal, Pressable, ScrollView, Text, 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AdminNavBar from '../../components/AdminNavBar';
 import HomeHeader from '../../components/HomeHeader';
+import DispatchCrewPanel from './DispatchCrewPanel';
 import ServiceRequestMediaGallery from '../../components/serviceRequests/ServiceRequestMediaGallery';
 import JobConversation from '../../components/serviceRequests/JobConversation';
 import ThemedButton from '../../components/theme/ThemedButton';
@@ -3454,6 +3455,7 @@ function DispatchRequestCard({
                             )}
                             <ScheduleInput label="Scheduling notes" value={scheduleForm.notes} placeholder="Optional" onChangeText={(notes) => onUpdateScheduleForm({ notes })} />
                             <Text style={{ color: theme.colors.mutedText, fontSize: 12 }}>{arrivalWindowPreview} · {formatDurationSummary(durationMinutes)}</Text>
+                            {currentScheduleSlot && effectiveAssigneeType !== 'sales' && <DispatchCrewPanel companyId={request.company_id} slot={currentScheduleSlot} technicians={activeTechnicians} />}
                             <UnavailableDispatchMembers companyId={request.company_id} />
                         </ScrollView>
                     </View>
@@ -3763,6 +3765,9 @@ function DispatchRequestCard({
                     <Text style={[requestTypeStyle, { color: theme.colors.text, marginTop: 12 }]}>
                         Schedule / Assign
                     </Text>
+                    {currentScheduleSlot && effectiveAssigneeType !== 'sales' && (
+                        <DispatchCrewPanel companyId={request.company_id} slot={currentScheduleSlot} technicians={activeTechnicians} />
+                    )}
                     <View style={scheduleFormRowsStyle}>
                         <View style={[schedulerPanelStyle, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>
                             <View style={schedulePanelHeaderStyle}>
